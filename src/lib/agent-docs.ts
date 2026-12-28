@@ -1,5 +1,5 @@
 import "server-only";
-import { certifications, education, person, projects, SITE_URL, work } from "@/data/site";
+import { certifications, education, libraries, person, projects, SITE_URL, work } from "@/data/site";
 import { getArticles, getPosts } from "./posts";
 
 const strip = (md: string) => md.replace(/<figure>[\s\S]*?<\/figure>/g, "").replace(/\n{3,}/g, "\n\n").trim();
@@ -39,7 +39,8 @@ He casually watches TV series and movies, plays video games, and plays cricket.
 
 ## Open source
 
-${projects.map(p => `- [${p.name}](${p.url}) (${p.stack}): ${p.text}`).join("\n")}
+${projects.map(p => `- [${p.name}](${p.site ?? p.url}) (${p.stack.join(", ")}): ${p.text}`).join("\n")}
+${libraries.map(p => `- [${p.name}](${p.url}) (${p.stack}): ${p.text}`).join("\n")}
 `;
 }
 

@@ -11,7 +11,7 @@ export function Photo({ src, name }: { src: string; name: string }) {
   return (
     <>
       <button className="av-btn" type="button" onClick={() => dlg.current?.showModal()} aria-label={`View a larger photo of ${name}`}>
-        <Image className="av" src={src} alt={name} width={64} height={64} priority sizes="64px" />
+        <Image className="av" src={src} alt={name} width={72} height={72} priority sizes="72px" />
         <span className="av-hint" aria-hidden="true"><Icon id="i-expand" /></span>
       </button>
       <dialog ref={dlg} className="photo-dlg" aria-label={`Photo of ${name}`} onCancel={onCancelAnimated} onClick={e => { if (e.target === dlg.current) closeDialog(dlg.current); }}>

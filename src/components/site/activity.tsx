@@ -26,8 +26,8 @@ function stats(cal: CalWeek[], key: string, today: string) {
   ] as [string, string][];
 }
 
-/** GitHub heatmap with a period switcher, stats strip and day tooltips. */
-export function Activity({ calendars, today }: { calendars: Calendars; today: string }) {
+/** GitHub heatmap with a period switcher, stats strip (total stars first) and day tooltips. */
+export function Activity({ calendars, today, stars }: { calendars: Calendars; today: string; stars: number }) {
   const [key, setKey] = useState<string>("12m");
   const [animate, setAnimate] = useState(false);
   const [tip, setTip] = useState<{ x: number; y: number; text: string; instant: boolean } | null>(null);
@@ -41,6 +41,8 @@ export function Activity({ calendars, today }: { calendars: Calendars; today: st
       const prev = i > 0 ? new Date(cal[i - 1][0][0] + "T00:00").getMonth() : -1;
       labels.push(dt.getMonth() !== prev && i < 51 ? dt.toLocaleString("en", { month: "short" }) : "");
     }
+    // a month that only has the first week or two would run into the next label
+    if (labels[1] || labels[2]) labels[0] = "";
     return labels;
   }, [cal]);
   const ranges = RANGES.filter(([k]) => calendars[k]);
@@ -69,6 +71,7 @@ export function Activity({ calendars, today }: { calendars: Calendars; today: st
       </div>
       <div className="gh">
         <div className={`gh-stats${animate ? " is-switching" : ""}`} key={`s-${key}`}>
+          <div className="s"><b><svg className="i fill" aria-hidden="true"><use href="#i-star" /></svg>{nf.format(stars)}</b><span>GitHub stars</span></div>
           {s.map(([v, l]) => <div key={l}><b>{v}</b><span>{l}</span></div>)}
         </div>
         <div className="heat-wrap">

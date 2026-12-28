@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
  * Page-level motion, all opt-out for reduced motion:
  * - the hero staggers in on load
  * - sections below the first screen fade up once as they arrive (never hidden if JS fails)
- * - bento cards get a cursor spotlight on desktop, and play their loops when in view on touch screens
  */
 export function Effects() {
   useEffect(() => {
@@ -41,32 +40,10 @@ export function Effects() {
       addEventListener("scroll", passed, { passive: true });
       cleanups.push(() => { io.disconnect(); removeEventListener("scroll", passed); });
     }
-
-    const grid = document.getElementById("bento");
-    if (grid) {
-      grid.querySelectorAll<HTMLElement>(".bars i").forEach((b, i) => b.style.setProperty("--k", String(i)));
-      if (matchMedia("(hover: hover)").matches) {
-        const move = (e: PointerEvent) => {
-          const c = (e.target as HTMLElement).closest<HTMLElement>(".bx"); if (!c) return;
-          const r = c.getBoundingClientRect();
-          c.style.setProperty("--mx", `${e.clientX - r.left}px`); c.style.setProperty("--my", `${e.clientY - r.top}px`);
-        };
-        grid.addEventListener("pointermove", move, { passive: true });
-        cleanups.push(() => grid.removeEventListener("pointermove", move));
-      } else {
-        // touch screens: a tap plays the card's hover animation; tap again (or another card) to switch
-        const tap = (e: MouseEvent) => {
-          const c = (e.target as HTMLElement).closest<HTMLElement>(".bx"); if (!c) return;
-          const r = c.getBoundingClientRect();
-          c.style.setProperty("--mx", `${e.clientX - r.left}px`); c.style.setProperty("--my", `${e.clientY - r.top}px`);
-          const on = c.classList.contains("tap");
-          grid.querySelectorAll(".bx.tap").forEach(x => x.classList.remove("tap"));
-          if (!on) { void c.offsetWidth; c.classList.add("tap"); }
-        };
-        grid.addEventListener("click", tap);
-        cleanups.push(() => grid.removeEventListener("click", tap));
-      }
-    }
+    // endless loops cost as much off screen as on it, so they pause there
+    const away = new IntersectionObserver(all => all.forEach(e => e.target.toggleAttribute("data-away", !e.isIntersecting)), { rootMargin: "80px" });
+    document.querySelectorAll(".bt").forEach(el => away.observe(el));
+    cleanups.push(() => away.disconnect());
     return () => cleanups.forEach(f => f());
   }, []);
   return null;

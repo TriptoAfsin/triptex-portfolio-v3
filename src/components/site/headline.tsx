@@ -24,7 +24,7 @@ export function Headline({ lines }: { lines: Line[] }) {
       probe.style.cssText = "position:absolute;visibility:hidden;left:0;right:0;min-height:0";
       el.parentElement!.appendChild(probe);
       let h = 0;
-      for (const l of lines) { probe.textContent = `${l.lead} ${l.accent}`; h = Math.max(h, probe.getBoundingClientRect().height); }
+      for (const l of lines) { probe.replaceChildren(...[l.lead, l.accent].map(t => Object.assign(document.createElement("span"), { className: "ln", textContent: t }))); h = Math.max(h, probe.getBoundingClientRect().height); }
       probe.remove();
       el.style.minHeight = `${h}px`;
     };
@@ -64,7 +64,7 @@ export function Headline({ lines }: { lines: Line[] }) {
     <>
       <span className="sr-only">{lines[0].lead} {lines[0].accent}</span>
       <p ref={ref} className={`lede ${phase === "in" ? "anim" : "out"}`} aria-hidden="true">
-        {words(line.lead, false)}{words(line.accent, true)}
+        <span className="ln">{words(line.lead, false)}</span><span className="ln">{words(line.accent, true)}</span>
       </p>
     </>
   );

@@ -60,9 +60,9 @@ export function SiteHeader({ items }: { items: SearchItem[] }) {
           <Link href="/#projects">Projects</Link>
           <Link href="/blog">Blog</Link>
           <Link href="/#contact">Contact</Link>
-          <Link href={person.resume} target="_blank" rel="noopener noreferrer">
+          <a href={person.resume} target="_blank" rel="noopener noreferrer">
             Resume
-          </Link>
+          </a>
         </nav>
         <button
           className="kbtn"

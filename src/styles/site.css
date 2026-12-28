@@ -169,8 +169,10 @@ a.row:active{transform:scale(.995)}
 
 /* writing */
 .posts{display:grid;border-top:1px solid var(--rule)}
-.post{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--rule);transition:background-color .15s ease}
-@media (hover:hover){.post:hover{background:var(--paper-2)}.post:hover .go{opacity:1;transform:none;color:var(--accent)}}
+.post{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule);position:relative;isolation:isolate}
+/* the fill reaches past the text on both sides and covers the hairlines above and below */
+.post::before{content:"";position:absolute;z-index:-1;inset:-1px -14px;border-radius:12px;background:var(--paper-2);opacity:0;transition:opacity .2s ease}
+@media (hover:hover){.post:hover::before{opacity:1}.post:hover .go{opacity:1;transform:none;color:var(--accent)}}
 .post time{font:400 12.5px var(--f-mono);color:var(--mute)}
 .post h3{margin:0;font:600 16px var(--f-display);letter-spacing:-.01em}
 .post p{margin:3px 0 0;color:var(--ink-2);font-size:14px}

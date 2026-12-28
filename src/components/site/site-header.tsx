@@ -72,6 +72,16 @@ export function SiteHeader({ items }: { items: SearchItem[] }) {
           <Icon id="i-search" />
           <span className="kl">Search</span> <kbd suppressHydrationWarning>{mac ? "⌘ K" : "Ctrl K"}</kbd>
         </button>
+        <a
+          className="chip pri nav-cv"
+          href={person.resume}
+          aria-label="Resume"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon id="i-filedown" />
+          <span className="kl">Resume</span>
+        </a>
         <button
           className="iconbtn theme"
           type="button"
@@ -81,15 +91,6 @@ export function SiteHeader({ items }: { items: SearchItem[] }) {
           <Icon id="i-moon" className="moon" />
           <Icon id="i-sun" className="sun" />
         </button>
-        <a
-          className="chip pri nav-cv"
-          href={person.resume}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Icon id="i-filedown" />
-          Resume
-        </a>
       </header>
       {open && <CommandPalette items={items} onClose={() => setOpen(false)} />}
     </>

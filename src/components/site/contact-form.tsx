@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Icon } from "@/components/site/icons";
 import { checkNote, readNote, TOPICS, type ContactField, type ContactNote } from "@/lib/contact";
 
 type Wrong = Partial<Record<ContactField, string>>;
@@ -53,7 +54,7 @@ export function ContactForm({ email }: { email: string }) {
     <form ref={form} className="ct-form" action="/api/contact" method="post" onSubmit={send} noValidate>
       <div className="letter">
         Hi Tripto, I&apos;m <span className="gap"><input {...flag("name")} aria-label="Your name" placeholder="your name" autoComplete="name" defaultValue={note.name} />.</span>
-        {" "}I&apos;d like to talk about <span className="gap"><select name="topic" aria-label="Topic" defaultValue={note.topic}>{TOPICS.map(t => <option key={t}>{t}</option>)}</select>.</span>
+        {" "}I&apos;d like to talk about <span className="gap"><select name="topic" aria-label="Topic" defaultValue={note.topic}>{TOPICS.map(t => <option key={t}>{t}</option>)}</select><Icon id="i-chev" /></span>
         {" "}<textarea {...flag("text")} rows={1} aria-label="Your message" placeholder="Here's the short version..." defaultValue={note.text} />
         {" "}You can write back to me at <span className="gap"><input {...flag("email")} type="email" aria-label="Your email" placeholder="your email" autoComplete="email" defaultValue={note.email} />.</span>
       </div>

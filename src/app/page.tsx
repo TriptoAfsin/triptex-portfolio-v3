@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { bio, certifications, education, facts, headlines, log, person, work } from "@/data/site";
 import { getCalendars, getProjects, getTotalStars } from "@/lib/github";
@@ -11,6 +12,7 @@ import { Work } from "@/components/site/work";
 import { WhatIDo } from "@/components/site/what-i-do";
 import { ProjectCards, ProjectDialogs } from "@/components/site/projects";
 import { Effects, Log } from "@/components/site/effects";
+import { ContactForm } from "@/components/site/contact-form";
 import { OffClock } from "@/components/site/off-clock";
 
 export const revalidate = 21600;
@@ -114,17 +116,13 @@ export default async function Home() {
       </ProjectDialogs>
 
       <section className="contact-cta" id="contact" aria-labelledby="h-contact">
-        <div className="cc-glow" aria-hidden="true" />
-        <p className="cc-k">Hiring, or have a product that needs building?</p>
-        <h2 id="h-contact">Let&apos;s work together.</h2>
-        <p className="cc-d">Full-time roles, consulting and advisory work. I usually reply within a day.</p>
-        <div className="cc-a">
-          <a className="chip pri" href={person.mailto}><Icon id="i-mail" />Email me</a>
-          <a className="chip" href={person.social.linkedin} target="_blank" rel="noopener"><Icon id="i-in" fill />Message on LinkedIn</a>
-          <a className="chip" href={person.social.x} target="_blank" rel="noopener"><Icon id="i-x-logo" fill />Follow on X</a>
-          <a className="chip" href={person.resume} target="_blank" rel="noopener"><Icon id="i-filedown" />Resume</a>
-        </div>
-        <p className="cc-mail">{person.email} · <a href={person.social.x} target="_blank" rel="noopener">@Tripto_Afsin</a></p>
+        <p className="cc-k"><Image src={person.photo} alt="" width={44} height={44} sizes="44px" />Hiring, or have a product that needs building?</p>
+        <h2 id="h-contact">Write me a note.</h2>
+        <ContactForm email={person.email} />
+        <p className="cc-or"><span>Or reach me directly</span>
+          <a href={person.mailto}><Icon id="i-mail" />{person.email}</a>
+          <a href={person.social.linkedin} target="_blank" rel="noopener"><Icon id="i-in" fill />LinkedIn</a>
+        </p>
       </section>
       <OffClock>
         <div className="egg-b">

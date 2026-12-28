@@ -60,19 +60,17 @@ export function SiteHeader({ items }: { items: SearchItem[] }) {
           <Link href="/#projects">Projects</Link>
           <Link href="/blog">Blog</Link>
           <Link href="/#contact">Contact</Link>
-          <a href={person.resume} target="_blank" rel="noopener noreferrer">
-            Resume
-          </a>
         </nav>
         <button
           className="kbtn"
           type="button"
           onClick={() => setOpen(true)}
+          aria-label="Search"
           aria-haspopup="dialog"
           aria-keyshortcuts={mac ? "Meta+K" : "Control+K"}
         >
           <Icon id="i-search" />
-          Search <kbd suppressHydrationWarning>{mac ? "⌘ K" : "Ctrl K"}</kbd>
+          <span className="kl">Search</span> <kbd suppressHydrationWarning>{mac ? "⌘ K" : "Ctrl K"}</kbd>
         </button>
         <button
           className="iconbtn theme"
@@ -83,6 +81,15 @@ export function SiteHeader({ items }: { items: SearchItem[] }) {
           <Icon id="i-moon" className="moon" />
           <Icon id="i-sun" className="sun" />
         </button>
+        <a
+          className="chip pri nav-cv"
+          href={person.resume}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon id="i-filedown" />
+          Resume
+        </a>
       </header>
       {open && <CommandPalette items={items} onClose={() => setOpen(false)} />}
     </>

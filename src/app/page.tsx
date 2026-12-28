@@ -122,6 +122,7 @@ export default async function Home() {
         <p className="cc-or"><span>Or reach me directly</span>
           <a href={person.mailto}><Icon id="i-mail" />{person.email}</a>
           <a href={person.social.linkedin} target="_blank" rel="noopener"><Icon id="i-in" fill />LinkedIn</a>
+          <a href={person.resume} target="_blank" rel="noopener"><Icon id="i-filedown" />Resume</a>
         </p>
       </section>
       <OffClock>

@@ -57,7 +57,7 @@ async function ask(input: string): Promise<Written | null> {
 
 /**
  * Ranges come from settings, so they aren't in the public code and the AI can't set them. Plain numbers, because env files
- * read "$6" as a variable: {"cleanup":[500],"advice":[60,80,"hour"]} gives "from $500" and "$60 to $80 an hour".
+ * read "$1" as a variable: {"a":[10],"b":[1,2,"hour"]} gives "from $10" and "$1 to $2 an hour".
  */
 function priceOf(service: string) {
   try {

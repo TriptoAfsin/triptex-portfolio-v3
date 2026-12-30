@@ -62,6 +62,7 @@ export function ContactForm({ email }: { email: string }) {
       {errors.map(k => <p className="ct-err" id={`ct-${k}`} key={k}>{wrong[k]}</p>)}
       {state === "failed" && <div className="ct-note ct-fail" role="alert"><Badge ok={false} /><div><b>That didn&apos;t go through, sorry.</b><p>Your note is still here. Try again, or <a href={mailto(email, note)}>send it by email</a>.</p></div></div>}
       <button className="chip pri ct-send" aria-disabled={state === "sending"} aria-busy={state === "sending"}>{state === "sending" ? "Sending" : "Send the note"}</button>
+      <p className="ct-ai">I use software, including AI, to help me sort notes. I read every one myself.</p>
     </form>
   );
 }

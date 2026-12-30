@@ -456,6 +456,7 @@ dialog.cmd::backdrop{transition:background-color .16s ease,overlay .18s allow-di
 @keyframes ctDraw{from{stroke-dashoffset:1}}
 @media (prefers-reduced-motion:reduce){.ct-note,.ct-badge,.ct-sent .ct-badge path{animation:none}}
 .ct-send{height:44px;min-width:148px;padding:0 18px;margin-top:22px;justify-content:center;font-size:15px}
+.ct-ai{margin:12px 0 0;font-size:13.5px;color:var(--mute)}
 .ct-send[aria-busy="true"]{opacity:.72;cursor:default}
 .ct-sent button{min-height:44px;margin-top:6px;padding:0;border:0;background:none;cursor:pointer;font-size:14.5px;text-decoration:underline;text-decoration-color:var(--mute);text-underline-offset:3px}
 .cc-or{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin:26px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--mute)}

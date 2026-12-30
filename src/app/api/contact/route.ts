@@ -1,6 +1,10 @@
+import { after } from "next/server";
 import { checkNote, readNote, TOPICS, type ContactNote } from "@/lib/contact";
+import { draftReply } from "@/lib/reply";
+import { escaped, telegram } from "@/lib/telegram";
 
-export const maxDuration = 15;
+// the visitor waits only for the note itself; the drafted reply comes after the answer
+export const maxDuration = 60;
 
 const WINDOW = 10 * 60_000, PER_VISITOR = 5, PER_SERVER = 40;
 const recent = new Map<string, number[]>();
@@ -26,7 +30,6 @@ const EMOJI: Record<(typeof TOPICS)[number], string> = {
 };
 
 const plain = (s: string) => s;
-const escaped = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** The note as Tripto reads it. Without `rich` it has no markup at all. */
 function letter(note: ContactNote, rich: boolean) {
@@ -62,23 +65,21 @@ export async function POST(request: Request) {
   const { TELEGRAM_BOT_TOKEN: token, TELEGRAM_CHAT_ID: chat } = process.env;
   if (!token || !chat) { console.error("contact: delivery is not set up"); return failed(503); }
   const signal = AbortSignal.timeout(8000);
-  const send = (rich: boolean) => fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      chat_id: chat,
-      text: letter(note, rich),
-      ...(rich && { parse_mode: "HTML" }),
-      link_preview_options: { is_disabled: true },
-    }),
-    signal,
-    cache: "no-store",
-  });
+  const send = (rich: boolean) => telegram("sendMessage", {
+    chat_id: chat,
+    text: letter(note, rich),
+    ...(rich && { parse_mode: "HTML" }),
+    link_preview_options: { is_disabled: true },
+  }, signal);
   try {
     let sent = await send(true);
     // 400 means the markup was refused, so send the bare words instead of losing the note
     if (sent.status === 400) sent = await send(false);
-    if (sent.ok) return reply(200, "Got it. I'll write back, usually within a day.");
+    if (sent.ok) {
+      const id = sent.result?.message_id;
+      if (id) after(() => draftReply(note, id));
+      return reply(200, "Got it. I'll write back, usually within a day.");
+    }
     console.error("contact: delivery refused", sent.status);
   } catch (e) {
     // the error name only: the address holds the key

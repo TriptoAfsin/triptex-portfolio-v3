@@ -1,9 +1,9 @@
 import { after } from "next/server";
 import { checkNote, readNote, TOPICS, type ContactNote } from "@/lib/contact";
-import { draftReply } from "@/lib/reply";
+import { suggestReply } from "@/lib/reply";
 import { escaped, telegram } from "@/lib/telegram";
 
-// the visitor waits only for the note itself; the drafted reply comes after the answer
+// the visitor waits only for the note itself; the suggested reply comes after the answer
 export const maxDuration = 60;
 
 const WINDOW = 10 * 60_000, PER_VISITOR = 5, PER_SERVER = 40;
@@ -77,7 +77,7 @@ export async function POST(request: Request) {
     if (sent.status === 400) sent = await send(false);
     if (sent.ok) {
       const id = sent.result?.message_id;
-      if (id) after(() => draftReply(note, id));
+      if (id) after(() => suggestReply(note, id));
       return reply(200, "Got it. I'll write back, usually within a day.");
     }
     console.error("contact: delivery refused", sent.status);
